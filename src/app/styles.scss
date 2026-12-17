@@ -37,6 +37,13 @@
     color: var(--main-font-color);
   }
 
+  &__actualite-text {
+    margin: 0;
+    max-width: 70ch;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
   // Cartes en colonne, 1 à 3 par rangée selon la largeur (même hauteur par rangée)
   &__retours {
     width: 100%;

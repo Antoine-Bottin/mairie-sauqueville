@@ -18,6 +18,7 @@ import { formatSimpleDate } from "./utils";
 import CalendarCard from "./components/CalendarCard/CalendarCard";
 import CollecteCard from "./components/CollectCard/CollectCard";
 import Button from "./components/Button/Button";
+import ReadMore from "./components/ReadMore/ReadMore";
 
 import "./styles.scss";
 
@@ -74,6 +75,13 @@ const Page = async () => {
                     <h3 className="home-page__actualite-title">
                       {actualite.titre}
                     </h3>
+                    {actualite.texte && (
+                      <ReadMore
+                        title={actualite.titre}
+                        text={actualite.texte}
+                        textClassName="home-page__actualite-text"
+                      />
+                    )}
                     <div className="home-page__annonces">
                       {actualite.fichiers.map((fichier, index) => (
                         <AnnonceCard

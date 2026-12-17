@@ -15,6 +15,28 @@ export const actualiteImportante = defineType({
       validation: (Rule) => Rule.required().error("Le titre est obligatoire."),
     }),
     defineField({
+      name: "texte",
+      title: "Texte (Optionnel)",
+      type: "text",
+      rows: 12,
+      description:
+        "Ex. : message de la gendarmerie. Affiché dans la rubrique, et dans la fenêtre d'alerte si elle est activée. Les retours à la ligne sont conservés.",
+    }),
+    defineField({
+      name: "afficherEnModale",
+      title: "Ouvrir une fenêtre d'alerte à l'arrivée sur le site",
+      type: "boolean",
+      description:
+        "Le texte s'ouvre en fenêtre jusqu'à ce que le visiteur la ferme ; il ne la reverra plus ensuite. Une seule fenêtre à la fois : la plus récente.",
+      initialValue: false,
+      validation: (Rule) =>
+        Rule.custom((value, context) =>
+          value && !context.document?.texte
+            ? "Renseignez le texte à afficher dans la fenêtre."
+            : true,
+        ),
+    }),
+    defineField({
       name: "fichiers",
       title: "Documents (PDF ou image)",
       type: "array",
@@ -30,7 +52,11 @@ export const actualiteImportante = defineType({
         }),
       ],
       validation: (Rule) =>
-        Rule.required().min(1).error("Ajoutez au moins un document."),
+        Rule.custom((value: unknown[] | undefined, context) =>
+          value?.length || context.document?.texte
+            ? true
+            : "Ajoutez au moins un document ou un texte.",
+        ),
     }),
     defineField({
       name: "isActive",

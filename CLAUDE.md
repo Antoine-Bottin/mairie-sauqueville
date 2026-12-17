@@ -33,7 +33,7 @@ Toutes les requêtes Sanity passent par `src/sanity/lib/queries.ts`. Quatre sch�
   - `getRetoursSur()` → événements passés **avec** le champ `galerie` renseigné (section "Retour sur"). Pour faire apparaître un retour sur, il suffit d'ajouter des photos dans le champ `galerie` d'un événement passé dans le Studio — pas de code à toucher.
 - `alerte` — bandeau d'alerte affiché en haut du site si `isActive == true`. Le champ `lien` accepte les liens relatifs (ex: `/#actualite-importante` pour pointer vers la rubrique du même nom).
 - `annonce` — section "À noter" de l'accueil (`getAnnonces()`), une `AnnonceCard` par annonce (image ou aperçu PDF).
-- `actualiteImportante` — rubrique "Actualité importante" sous "Informations utiles" (`getActualitesImportantes()`), masquée si vide. Chaque document = un encadré orangé avec son titre + une `AnnonceCard` (`hideContent`) par fichier (PDF ou image).
+- `actualiteImportante` — rubrique "Actualité importante" sous "Informations utiles" (`getActualitesImportantes()`), masquée si vide. Chaque document = un encadré orangé avec son titre + une `AnnonceCard` (`hideContent`) par fichier (PDF ou image). Champ `texte` optionnel (le document peut être sans fichier) ; `afficherEnModale` ouvre ce texte en fenêtre (`AlertModal`, chargée dans le layout) jusqu'à sa première fermeture.
 
 `annonce` et `actualiteImportante` ont `isActive` + `dateExpiration` (champ `date`, sans heure). Dans les requêtes GROQ, comparer avec `dateTime(dateExpiration + "T23:59:59Z")` : `dateTime()` renvoie `null` sur une date seule.
 
