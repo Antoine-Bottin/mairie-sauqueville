@@ -29,11 +29,16 @@ const remember = (id: string) => {
 // Fenêtre ouverte à l'arrivée sur le site, jusqu'à sa première fermeture
 const AlertModal = ({ _id, titre, texte }: ActualiteModale) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (dialog && !dialog.open && !isDismissed(_id)) dialog.showModal();
+    if (!dialog || dialog.open || isDismissed(_id)) return;
+    dialog.showModal();
+    // Sans cela, la croix reçoit le focus d'office et apparaît encadrée.
+    // Tab y mène ensuite, avec son contour de focus.
+    panelRef.current?.focus();
   }, [_id]);
 
   const close = () => dialogRef.current?.close();
@@ -46,7 +51,11 @@ const AlertModal = ({ _id, titre, texte }: ActualiteModale) => {
       // Couvre tous les modes de fermeture (bouton, lien, Échap)
       onClose={() => remember(_id)}
     >
-      <div className="read-more-modal__panel">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="read-more-modal__panel alert-modal__panel"
+      >
         <button
           type="button"
           className="read-more-modal__close"

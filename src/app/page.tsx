@@ -71,7 +71,10 @@ const Page = async () => {
               <h2 className="home-section__title">Actualité importante</h2>
               <div className="home-page__actualites">
                 {actualitesImportantes.map((actualite: ActualiteImportante) => (
-                  <article key={actualite._id} className="home-page__actualite">
+                  <article
+                    key={actualite._id}
+                    className={`home-page__actualite${actualite.fichiers.length > 1 ? " home-page__actualite--wide" : ""}`}
+                  >
                     <h3 className="home-page__actualite-title">
                       {actualite.titre}
                     </h3>
@@ -79,24 +82,27 @@ const Page = async () => {
                       <ReadMore
                         title={actualite.titre}
                         text={actualite.texte}
+                        lines={10}
                         textClassName="home-page__actualite-text"
                       />
                     )}
-                    <div className="home-page__annonces">
-                      {actualite.fichiers.map((fichier, index) => (
-                        <AnnonceCard
-                          key={fichier.url}
-                          annonce={{
-                            _id: `${actualite._id}-${index}`,
-                            titre: `${actualite.titre} (document ${index + 1})`,
-                            ...(fichier._type === "image"
-                              ? { image: fichier.url }
-                              : { fichier: fichier.url }),
-                          }}
-                          hideContent
-                        />
-                      ))}
-                    </div>
+                    {actualite.fichiers.length > 0 && (
+                      <div className="home-page__annonces">
+                        {actualite.fichiers.map((fichier, index) => (
+                          <AnnonceCard
+                            key={fichier.url}
+                            annonce={{
+                              _id: `${actualite._id}-${index}`,
+                              titre: `${actualite.titre} (document ${index + 1})`,
+                              ...(fichier._type === "image"
+                                ? { image: fichier.url }
+                                : { fichier: fichier.url }),
+                            }}
+                            hideContent
+                          />
+                        ))}
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>
