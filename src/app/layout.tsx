@@ -8,6 +8,8 @@ import { Analytics } from "@vercel/analytics/next";
 import FooterWrapper from "./components/FooterWrapper/FooterWrapper";
 import AlertBannerWrapper from "./components/AlertBannerWrapper/AlertBannerWrapper";
 import AlertBanner from "./components/AlertBanner/AlertBanner";
+import AlertModal from "./components/AlertModal/AlertModal";
+import { getActualiteModale } from "@/sanity/lib/queries";
 import NavbarWrapper from "./components/NavbarWrapper/NavbarWrapper";
 
 import "./globals.scss";
@@ -66,11 +68,13 @@ export const metadata: Metadata = {
   },
 };
 
-const RootLayout = ({
+const RootLayout = async ({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) => {
+  const actualiteModale = await getActualiteModale();
+
   return (
     <html
       lang="fr"
@@ -80,6 +84,9 @@ const RootLayout = ({
         <Analytics />
         <AlertBannerWrapper>
           <AlertBanner />
+          {actualiteModale && (
+            <AlertModal key={actualiteModale._id} {...actualiteModale} />
+          )}
         </AlertBannerWrapper>
         <NavbarWrapper />
         <main> {children}</main>

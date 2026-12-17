@@ -53,6 +53,11 @@ const Page = () => {
           données en dehors de l&apos;Union européenne ; ces transferts sont
           encadrés par les mécanismes prévus par le RGPD.
         </p>
+        <p>
+          Lorsque vous fermez une fenêtre d&apos;alerte, votre navigateur
+          l&apos;enregistre (stockage local) pour ne plus vous la présenter.
+          Cette information reste sur votre appareil.
+        </p>
       </section>
 
       <section className="politique__section">

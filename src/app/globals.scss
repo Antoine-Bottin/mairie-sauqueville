@@ -138,3 +138,14 @@ h2 {
     scroll-behavior: auto !important;
   }
 }
+
+// Fenêtre modale ouverte : l'arrière-plan ne défile plus
+html:has(dialog:modal),
+html:has(dialog:modal) body {
+  overflow: hidden;
+}
+
+dialog:modal,
+dialog:modal * {
+  overscroll-behavior: contain;
+}

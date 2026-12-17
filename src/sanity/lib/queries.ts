@@ -41,7 +41,14 @@ export interface AnnonceExterne {
 export interface ActualiteImportante {
   _id: string;
   titre: string;
+  texte?: string;
   fichiers: { _type: "file" | "image"; url: string }[];
+}
+
+export interface ActualiteModale {
+  _id: string;
+  titre: string;
+  texte: string;
 }
 
 export const getEvenements = async (): Promise<EvenementMunicipal[]> => {
@@ -102,10 +109,23 @@ export const getActualitesImportantes = async (): Promise<
   ActualiteImportante[]
 > => {
   return client.fetch(`
-  *[_type == "actualiteImportante" && isActive == true && count(fichiers) > 0 && (!defined(dateExpiration) || dateTime(dateExpiration + "T23:59:59Z") >= dateTime(now()))] | order(_createdAt desc) {
+  *[_type == "actualiteImportante" && isActive == true && (count(fichiers) > 0 || defined(texte)) && (!defined(dateExpiration) || dateTime(dateExpiration + "T23:59:59Z") >= dateTime(now()))] | order(_createdAt desc) {
     _id,
     titre,
-    "fichiers": fichiers[]{ _type, "url": asset->url }
+    texte,
+    "fichiers": coalesce(fichiers[]{ _type, "url": asset->url }, [])
 }
   `);
+};
+
+export const getActualiteModale = async (): Promise<ActualiteModale | null> => {
+  return client.fetch(
+    `*[_type == "actualiteImportante" && isActive == true && afficherEnModale == true && defined(texte) && (!defined(dateExpiration) || dateTime(dateExpiration + "T23:59:59Z") >= dateTime(now()))] | order(_createdAt desc)[0] {
+      _id,
+      titre,
+      texte
+    }`,
+    {},
+    { cache: "no-store" },
+  );
 };

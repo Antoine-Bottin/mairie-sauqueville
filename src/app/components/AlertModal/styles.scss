@@ -1,0 +1,18 @@
+.alert-modal {
+  // Reçoit le focus à l'ouverture sans être un élément actionnable
+  &__panel:focus {
+    outline: none;
+  }
+
+  &__hint {
+    margin: 0;
+    font-family: var(--font-jakarta-sans);
+    font-size: 0.95rem;
+
+    a {
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: underline;
+    }
+  }
+}
