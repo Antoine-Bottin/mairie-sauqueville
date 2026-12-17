@@ -5,7 +5,7 @@ _Dernière mise à jour : 2026-12-17_
 Site de la mairie de Sauqueville (Next.js + Sanity), contenu géré via le Studio `/admin`.
 
 ## Fait
-- Fenêtre d'alerte pilotée par Sanity (`actualiteImportante` : champs `texte` et `afficherEnModale`, composant `AlertModal`), pour le message gendarmerie sur les cambriolages. Sur `develop`, rendu non vérifié en navigateur.
+- v1.4.0 en production : fenêtre d'alerte pilotée par Sanity (`actualiteImportante` : champs `texte` et `afficherEnModale`, composant `AlertModal`), une carte par actualité importante, arrière-plan bloqué sous les modales.
 - v1.3.2 en production : case « Événement annulé » (champ `annule` du schéma `evenement`) qui affiche un ruban diagonal « Annulé » sur la carte (`CalendarCard`) ; cartes « Évènements à venir » à hauteur fixe (titre 2 lignes, description 3 lignes + place du « Lire + », en-tête réservé pour une date sur 2 lignes).
 - Refonte design mergée dans `develop` et publiée (v1.3.0, puis v1.3.1 pour le correctif de build).
 - Aperçu PDF testé sur Chrome mobile : OK (v1.2.1).
@@ -16,7 +16,7 @@ Site de la mairie de Sauqueville (Next.js + Sanity), contenu géré via le Studi
 - Vérification de l'aperçu PDF sur iOS Safari (Chrome OK).
 
 ## Prochaine étape
-- Vérifier la fenêtre d'alerte (Preview), publier, puis saisir le message de la gendarmerie dans le Studio.
+- Saisir ou vérifier le message de la gendarmerie dans le Studio de production ; contrôler la fenêtre et les cartes sur téléphone.
 - Vérifier visuellement les pages Documents et « Sauqueville avant » (nécessite `BLOB_READ_WRITE_TOKEN` en local).
 - Vérifier sur mobile réel le ruban « Annulé » et la hauteur des cartes évènements (rendu non contrôlé avant release).
 - Vérifier sur mobile réel : Hero, menu burger, focus clavier ; passer un outil d'audit (axe / Lighthouse).
