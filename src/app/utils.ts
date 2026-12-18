@@ -30,20 +30,49 @@ export const getRandomColor = () =>
 
 // Collecte des déchets
 
-// Jours fériés 2026 en France (mois-jour)
-const holidays2026 = [
-  "01-01", // Jour de l'An
-  "04-06", // Lundi de Pâques
-  "05-01", // Fête du Travail
-  "05-08", // Victoire 1945
-  "05-14", // Ascension
-  "05-25", // Lundi de Pentecôte
-  "07-14", // Fête Nationale
-  "08-15", // Assomption
-  "11-01", // Toussaint
-  "11-11", // Armistice
-  "12-25", // Noël
-];
+// Règles de collecte par année (calendrier de l'agglo Dieppe-Maritime).
+// Pour ajouter une année : jours fériés (mois-jour) et jour de la collecte sélective en hiver.
+type CollecteRules = {
+  holidays: string[];
+  // true : CS le mercredi en janvier/février (cas de 2026 uniquement).
+  // false : CS le même jour que les OM toute l'année (2027).
+  csOnWednesdayInWinter: boolean;
+};
+
+const collecteRules: Record<number, CollecteRules> = {
+  2026: {
+    holidays: [
+      "01-01", // Jour de l'An
+      "04-06", // Lundi de Pâques
+      "05-01", // Fête du Travail
+      "05-08", // Victoire 1945
+      "05-14", // Ascension
+      "05-25", // Lundi de Pentecôte
+      "07-14", // Fête Nationale
+      "08-15", // Assomption
+      "11-01", // Toussaint
+      "11-11", // Armistice
+      "12-25", // Noël
+    ],
+    csOnWednesdayInWinter: true,
+  },
+  2027: {
+    holidays: [
+      "01-01", // Jour de l'An
+      "03-29", // Lundi de Pâques
+      "05-01", // Fête du Travail
+      "05-06", // Ascension
+      "05-08", // Victoire 1945
+      "05-17", // Lundi de Pentecôte
+      "07-14", // Fête Nationale
+      "08-15", // Assomption
+      "11-01", // Toussaint
+      "11-11", // Armistice
+      "12-25", // Noël
+    ],
+    csOnWednesdayInWinter: false,
+  },
+};
 
 // Fonction pour obtenir le numéro de semaine ISO (indispensable pour les semaines impaires)
 const getISOWeekNumber = (d: Date): number => {
@@ -58,15 +87,15 @@ const getISOWeekNumber = (d: Date): number => {
 const isHoliday = (d: Date): boolean => {
   const month = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
-  return holidays2026.includes(`${month}-${day}`);
+  return collecteRules[d.getFullYear()]?.holidays.includes(`${month}-${day}`) ?? false;
 };
 
 export type CollecteType = "OM" | "CS" | "OM_CS" | "AUCUNE";
 
 // L'algorithme principal pour un jour donné
 const getCollectionType = (date: Date): CollecteType => {
-  // L'algorithme est conçu pour l'année 2026
-  if (date.getFullYear() !== 2026) return "AUCUNE";
+  const rules = collecteRules[date.getFullYear()];
+  if (!rules) return "AUCUNE";
 
   const dayOfWeek = date.getDay(); // 0 = Dimanche, 1 = Lundi, 2 = Mardi...
   const weekNumber = getISOWeekNumber(date);
@@ -87,8 +116,9 @@ const getCollectionType = (date: Date): CollecteType => {
   // Jours réels de collecte
   const actualOmDay = isShifted ? 3 : 2; // Passe à Mercredi (3) si décalé
 
-  // CS est le mercredi en Janvier/Février, sinon même jour que OM
-  const actualCsDay = month === 0 || month === 1 ? 3 : actualOmDay;
+  // CS est le mercredi en Janvier/Février (2026 uniquement), sinon même jour que OM
+  const actualCsDay =
+    rules.csOnWednesdayInWinter && (month === 0 || month === 1) ? 3 : actualOmDay;
 
   let type: CollecteType = "AUCUNE";
 

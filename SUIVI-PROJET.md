@@ -1,10 +1,11 @@
 # SUIVI-PROJET
-_Dernière mise à jour : 2026-12-17_
+_Dernière mise à jour : 2026-12-18_
 
 ## Objectif
 Site de la mairie de Sauqueville (Next.js + Sanity), contenu géré via le Studio `/admin`.
 
 ## Fait
+- Collecte des déchets 2027 (`utils.ts`, règles par année `collecteRules`) : fériés 2027, CS le mardi toute l'année (plus le mercredi en janvier/février), report au mercredi si lundi/mardi férié ; vérifié contre le PDF de l'agglo (52 collectes, semaines décalées 29-31 mars, 18-19 mai, 2-3 nov). Non commité.
 - v1.4.0 en production : fenêtre d'alerte pilotée par Sanity (`actualiteImportante` : champs `texte` et `afficherEnModale`, composant `AlertModal`), une carte par actualité importante, arrière-plan bloqué sous les modales.
 - v1.3.2 en production : case « Événement annulé » (champ `annule` du schéma `evenement`) qui affiche un ruban diagonal « Annulé » sur la carte (`CalendarCard`) ; cartes « Évènements à venir » à hauteur fixe (titre 2 lignes, description 3 lignes + place du « Lire + », en-tête réservé pour une date sur 2 lignes).
 - Refonte design mergée dans `develop` et publiée (v1.3.0, puis v1.3.1 pour le correctif de build).
