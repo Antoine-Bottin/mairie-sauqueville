@@ -47,7 +47,7 @@ Route dynamique unique `src/app/documents/[slug]/page.tsx` configurée par `src/
 
 ### Données statiques
 
-`src/app/data.tsx` — membres du conseil municipal, horaires de la mairie, permanence numérique. `src/app/utils.ts` — algorithme de collecte des déchets (hardcodé pour 2026, à mettre à jour en 2027) et formateurs de dates.
+`src/app/data.tsx` — membres du conseil municipal, horaires de la mairie, permanence numérique. `src/app/utils.ts` — algorithme de collecte des déchets (règles par année dans `collecteRules` : 2026 et 2027 ; ajouter 2028 en fin d'année) et formateurs de dates.
 
 ### Couleurs et styles
 
